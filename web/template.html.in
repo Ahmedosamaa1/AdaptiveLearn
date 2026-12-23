@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>AdaptiveLearn · Python</title><style>/*CSS*/</style></head>
+<body><header><div class="wrap bar"><strong class="brand"><svg width="43" height="39" viewBox="0 0 44 40"><circle cx="31" cy="11" r="9" fill="#ff6534"/><path fill="#142f31" d="M0 34L16 5l8 15 4-6 15 20z"/><path d="M10 22l6-11 6 12-6-4z" fill="#fffcf3"/></svg>AdaptiveLearn</strong><nav id="nav"></nav><div id="tools"></div></div></header>
+<main class="wrap" id="main"></main><dialog id="modal"></dialog><div id="toast" role="status"></div><script>
+/*DATA*/
+/*ART*/
+/*APP*/
+</script></body></html>

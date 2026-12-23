@@ -1,0 +1,3 @@
+method,seed,seconds,states
+Q-Learning,21,0.24866803699990214,428
+SARSA,21,0.17005965799990008,429

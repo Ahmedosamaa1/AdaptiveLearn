@@ -1,0 +1,834 @@
+{
+  "Q-Learning": [
+    {
+      "learner": 1902100000,
+      "step": 1,
+      "mastery": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "budget": 16,
+      "recent": 1,
+      "topic_agent": "Variables",
+      "practice_agent": "Easy",
+      "correct": true,
+      "reward": 0.12,
+      "after": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "explanation": {
+        "rule": {
+          "action": "Variables / Easy",
+          "topic": "Variables",
+          "difficulty": "Easy",
+          "mastery": "Low",
+          "prerequisites": [],
+          "q": 0.9633193197863623,
+          "alternative": "Variables / Medium",
+          "alternative_q": 0.8357029062768867,
+          "margin": 0.1276164135094756,
+          "seen_state": true,
+          "tie": false
+        },
+        "counterfactual": {
+          "feature": "Variables",
+          "from": "Low",
+          "to": "Medium",
+          "new_action": "Loops / Easy",
+          "new_action_id": 6,
+          "state": "1001:1:4",
+          "seen_state": true
+        },
+        "action_id": 0
+      }
+    },
+    {
+      "learner": 1902100000,
+      "step": 2,
+      "mastery": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "budget": 15,
+      "recent": 2,
+      "topic_agent": "Loops",
+      "practice_agent": "Easy",
+      "correct": true,
+      "reward": 0.12,
+      "after": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "explanation": {
+        "rule": {
+          "action": "Loops / Easy",
+          "topic": "Loops",
+          "difficulty": "Easy",
+          "mastery": "Low",
+          "prerequisites": [
+            "Variables"
+          ],
+          "q": 0.8860865582091345,
+          "alternative": "Conditionals / Easy",
+          "alternative_q": 0.7973956137411644,
+          "margin": 0.0886909444679701,
+          "seen_state": true,
+          "tie": false
+        },
+        "counterfactual": {
+          "feature": "Loops",
+          "from": "Low",
+          "to": "Medium",
+          "new_action": "Conditionals / Easy",
+          "new_action_id": 3,
+          "state": "1011:2:4",
+          "seen_state": true
+        },
+        "action_id": 6
+      }
+    },
+    {
+      "learner": 1902100000,
+      "step": 3,
+      "mastery": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "budget": 14,
+      "recent": 2,
+      "topic_agent": "Conditionals",
+      "practice_agent": "Easy",
+      "correct": true,
+      "reward": 0.12,
+      "after": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "explanation": {
+        "rule": {
+          "action": "Conditionals / Easy",
+          "topic": "Conditionals",
+          "difficulty": "Easy",
+          "mastery": "Low",
+          "prerequisites": [
+            "Variables"
+          ],
+          "q": 0.8251548919348531,
+          "alternative": "Variables / Easy",
+          "alternative_q": 0.7885326774059901,
+          "margin": 0.03662221452886305,
+          "seen_state": true,
+          "tie": false
+        },
+        "counterfactual": {
+          "feature": "Variables",
+          "from": "Medium",
+          "to": "High",
+          "new_action": "Loops / Hard",
+          "new_action_id": 8,
+          "state": "2011:2:4",
+          "seen_state": true
+        },
+        "action_id": 3
+      }
+    },
+    {
+      "learner": 1902100000,
+      "step": 4,
+      "mastery": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "budget": 13,
+      "recent": 2,
+      "topic_agent": "Conditionals",
+      "practice_agent": "Easy",
+      "correct": true,
+      "reward": 0.12,
+      "after": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "explanation": {
+        "rule": {
+          "action": "Conditionals / Easy",
+          "topic": "Conditionals",
+          "difficulty": "Easy",
+          "mastery": "Medium",
+          "prerequisites": [
+            "Variables"
+          ],
+          "q": 0.7441016640305487,
+          "alternative": "Functions / Easy",
+          "alternative_q": 0.7096254147538269,
+          "margin": 0.03447624927672177,
+          "seen_state": true,
+          "tie": false
+        },
+        "counterfactual": {
+          "feature": "Conditionals",
+          "from": "Medium",
+          "to": "High",
+          "new_action": "Loops / Medium",
+          "new_action_id": 7,
+          "state": "1211:2:4",
+          "seen_state": true
+        },
+        "action_id": 3
+      }
+    },
+    {
+      "learner": 1902100000,
+      "step": 5,
+      "mastery": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "budget": 12,
+      "recent": 2,
+      "topic_agent": "Loops",
+      "practice_agent": "Medium",
+      "correct": true,
+      "reward": 0.115,
+      "after": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "explanation": {
+        "rule": {
+          "action": "Loops / Medium",
+          "topic": "Loops",
+          "difficulty": "Medium",
+          "mastery": "Medium",
+          "prerequisites": [
+            "Variables"
+          ],
+          "q": 0.6795811349212331,
+          "alternative": "Functions / Easy",
+          "alternative_q": 0.6588310571051038,
+          "margin": 0.020750077816129253,
+          "seen_state": true,
+          "tie": false
+        },
+        "counterfactual": {
+          "feature": "Loops",
+          "from": "Medium",
+          "to": "High",
+          "new_action": "Functions / Hard",
+          "new_action_id": 11,
+          "state": "1221:2:3",
+          "seen_state": true
+        },
+        "action_id": 7
+      }
+    },
+    {
+      "learner": 1902100000,
+      "step": 6,
+      "mastery": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "budget": 10,
+      "recent": 2,
+      "topic_agent": "Functions",
+      "practice_agent": "Hard",
+      "correct": false,
+      "reward": -0.015,
+      "after": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "explanation": {
+        "rule": {
+          "action": "Functions / Hard",
+          "topic": "Functions",
+          "difficulty": "Hard",
+          "mastery": "Medium",
+          "prerequisites": [
+            "Conditionals",
+            "Loops"
+          ],
+          "q": 0.6951579359015375,
+          "alternative": "Variables / Easy",
+          "alternative_q": 0.602207868994989,
+          "margin": 0.0929500669065485,
+          "seen_state": true,
+          "tie": false
+        },
+        "counterfactual": {
+          "feature": "Functions",
+          "from": "Medium",
+          "to": "High",
+          "new_action": "Variables / Medium",
+          "new_action_id": 1,
+          "state": "1222:2:3",
+          "seen_state": true
+        },
+        "action_id": 11
+      }
+    },
+    {
+      "learner": 1902100000,
+      "step": 7,
+      "mastery": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "budget": 7,
+      "recent": 0,
+      "topic_agent": "Variables",
+      "practice_agent": "Medium",
+      "correct": true,
+      "reward": 0.115,
+      "after": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "explanation": {
+        "rule": {
+          "action": "Variables / Medium",
+          "topic": "Variables",
+          "difficulty": "Medium",
+          "mastery": "Medium",
+          "prerequisites": [],
+          "q": 0.5536772909426607,
+          "alternative": "Variables / Hard",
+          "alternative_q": 0.45596410938284604,
+          "margin": 0.09771318155981468,
+          "seen_state": true,
+          "tie": false
+        },
+        "counterfactual": {
+          "feature": "Variables",
+          "from": "Medium",
+          "to": "High",
+          "new_action": "Functions / Hard",
+          "new_action_id": 11,
+          "state": "2221:0:2",
+          "seen_state": true
+        },
+        "action_id": 1
+      }
+    },
+    {
+      "learner": 1902100000,
+      "step": 8,
+      "mastery": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "budget": 5,
+      "recent": 2,
+      "topic_agent": "Functions",
+      "practice_agent": "Medium",
+      "correct": true,
+      "reward": 0.715,
+      "after": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "explanation": {
+        "rule": {
+          "action": "Functions / Medium",
+          "topic": "Functions",
+          "difficulty": "Medium",
+          "mastery": "Medium",
+          "prerequisites": [
+            "Conditionals",
+            "Loops"
+          ],
+          "q": 0.6871647946623488,
+          "alternative": "Functions / Hard",
+          "alternative_q": 0.6476905096460219,
+          "margin": 0.03947428501632688,
+          "seen_state": true,
+          "tie": false
+        },
+        "counterfactual": {
+          "feature": "Functions",
+          "from": "Medium",
+          "to": "Low",
+          "new_action": "Functions / Easy",
+          "new_action_id": 9,
+          "state": "2220:2:2",
+          "seen_state": true
+        },
+        "action_id": 10
+      }
+    }
+  ],
+  "SARSA": [
+    {
+      "learner": 1902100000,
+      "step": 1,
+      "mastery": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "budget": 16,
+      "recent": 1,
+      "topic_agent": "Variables",
+      "practice_agent": "Medium",
+      "correct": true,
+      "reward": 0.115,
+      "after": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "explanation": {
+        "rule": {
+          "action": "Variables / Medium",
+          "topic": "Variables",
+          "difficulty": "Medium",
+          "mastery": "Low",
+          "prerequisites": [],
+          "q": 0.7422698509868696,
+          "alternative": "Variables / Easy",
+          "alternative_q": 0.5137473780516273,
+          "margin": 0.2285224729352423,
+          "seen_state": true,
+          "tie": false
+        },
+        "counterfactual": {
+          "feature": "Variables",
+          "from": "Low",
+          "to": "Medium",
+          "new_action": "Conditionals / Easy",
+          "new_action_id": 3,
+          "state": "1001:1:4",
+          "seen_state": true
+        },
+        "action_id": 1
+      }
+    },
+    {
+      "learner": 1902100000,
+      "step": 2,
+      "mastery": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "budget": 14,
+      "recent": 2,
+      "topic_agent": "Loops",
+      "practice_agent": "Easy",
+      "correct": true,
+      "reward": 0.12,
+      "after": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "explanation": {
+        "rule": {
+          "action": "Loops / Easy",
+          "topic": "Loops",
+          "difficulty": "Easy",
+          "mastery": "Low",
+          "prerequisites": [
+            "Variables"
+          ],
+          "q": 0.7028525689634357,
+          "alternative": "Conditionals / Easy",
+          "alternative_q": 0.4608899122689625,
+          "margin": 0.24196265669447325,
+          "seen_state": true,
+          "tie": false
+        },
+        "counterfactual": {
+          "feature": "Loops",
+          "from": "Low",
+          "to": "Medium",
+          "new_action": "Conditionals / Medium",
+          "new_action_id": 4,
+          "state": "1011:2:4",
+          "seen_state": true
+        },
+        "action_id": 6
+      }
+    },
+    {
+      "learner": 1902100000,
+      "step": 3,
+      "mastery": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "budget": 13,
+      "recent": 2,
+      "topic_agent": "Conditionals",
+      "practice_agent": "Medium",
+      "correct": true,
+      "reward": 0.115,
+      "after": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "explanation": {
+        "rule": {
+          "action": "Conditionals / Medium",
+          "topic": "Conditionals",
+          "difficulty": "Medium",
+          "mastery": "Low",
+          "prerequisites": [
+            "Variables"
+          ],
+          "q": 0.6148181866147489,
+          "alternative": "Variables / Medium",
+          "alternative_q": 0.486573748171735,
+          "margin": 0.12824443844301386,
+          "seen_state": true,
+          "tie": false
+        },
+        "counterfactual": {
+          "feature": "Conditionals",
+          "from": "Low",
+          "to": "Medium",
+          "new_action": "Variables / Hard",
+          "new_action_id": 2,
+          "state": "1111:2:4",
+          "seen_state": true
+        },
+        "action_id": 4
+      }
+    },
+    {
+      "learner": 1902100000,
+      "step": 4,
+      "mastery": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "budget": 11,
+      "recent": 2,
+      "topic_agent": "Variables",
+      "practice_agent": "Hard",
+      "correct": true,
+      "reward": 0.11,
+      "after": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "explanation": {
+        "rule": {
+          "action": "Variables / Hard",
+          "topic": "Variables",
+          "difficulty": "Hard",
+          "mastery": "Medium",
+          "prerequisites": [],
+          "q": 0.5636074456588495,
+          "alternative": "Variables / Easy",
+          "alternative_q": 0.46634882715783255,
+          "margin": 0.09725861850101691,
+          "seen_state": true,
+          "tie": false
+        },
+        "counterfactual": {
+          "feature": "Variables",
+          "from": "Medium",
+          "to": "High",
+          "new_action": "Loops / Hard",
+          "new_action_id": 8,
+          "state": "2111:2:3",
+          "seen_state": true
+        },
+        "action_id": 2
+      }
+    },
+    {
+      "learner": 1902100000,
+      "step": 5,
+      "mastery": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "budget": 8,
+      "recent": 2,
+      "topic_agent": "Functions",
+      "practice_agent": "Medium",
+      "correct": true,
+      "reward": 0.115,
+      "after": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "explanation": {
+        "rule": {
+          "action": "Functions / Medium",
+          "topic": "Functions",
+          "difficulty": "Medium",
+          "mastery": "Medium",
+          "prerequisites": [
+            "Conditionals",
+            "Loops"
+          ],
+          "q": 0.4673765129994368,
+          "alternative": "Conditionals / Easy",
+          "alternative_q": 0.4324399175172651,
+          "margin": 0.03493659548217165,
+          "seen_state": true,
+          "tie": false
+        },
+        "counterfactual": {
+          "feature": "Functions",
+          "from": "Medium",
+          "to": "High",
+          "new_action": "Conditionals / Easy",
+          "new_action_id": 3,
+          "state": "2112:2:2",
+          "seen_state": true
+        },
+        "action_id": 10
+      }
+    },
+    {
+      "learner": 1902100000,
+      "step": 6,
+      "mastery": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "budget": 6,
+      "recent": 2,
+      "topic_agent": "Conditionals",
+      "practice_agent": "Easy",
+      "correct": true,
+      "reward": -0.005,
+      "after": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "explanation": {
+        "rule": {
+          "action": "Conditionals / Easy",
+          "topic": "Conditionals",
+          "difficulty": "Easy",
+          "mastery": "Medium",
+          "prerequisites": [
+            "Variables"
+          ],
+          "q": 0.5466826373144454,
+          "alternative": "Loops / Hard",
+          "alternative_q": 0.49511415964728533,
+          "margin": 0.051568477667160106,
+          "seen_state": true,
+          "tie": false
+        },
+        "counterfactual": {
+          "feature": "Conditionals",
+          "from": "Medium",
+          "to": "High",
+          "new_action": "Loops / Medium",
+          "new_action_id": 7,
+          "state": "2212:2:2",
+          "seen_state": true
+        },
+        "action_id": 3
+      }
+    },
+    {
+      "learner": 1902100000,
+      "step": 7,
+      "mastery": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "budget": 5,
+      "recent": 2,
+      "topic_agent": "Conditionals",
+      "practice_agent": "Easy",
+      "correct": true,
+      "reward": -0.005,
+      "after": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "explanation": {
+        "rule": {
+          "action": "Conditionals / Easy",
+          "topic": "Conditionals",
+          "difficulty": "Easy",
+          "mastery": "Medium",
+          "prerequisites": [
+            "Variables"
+          ],
+          "q": 0.5466826373144454,
+          "alternative": "Loops / Hard",
+          "alternative_q": 0.49511415964728533,
+          "margin": 0.051568477667160106,
+          "seen_state": true,
+          "tie": false
+        },
+        "counterfactual": {
+          "feature": "Conditionals",
+          "from": "Medium",
+          "to": "High",
+          "new_action": "Loops / Medium",
+          "new_action_id": 7,
+          "state": "2212:2:2",
+          "seen_state": true
+        },
+        "action_id": 3
+      }
+    },
+    {
+      "learner": 1902100000,
+      "step": 8,
+      "mastery": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "budget": 4,
+      "recent": 2,
+      "topic_agent": "Conditionals",
+      "practice_agent": "Hard",
+      "correct": false,
+      "reward": -0.015,
+      "after": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "explanation": {
+        "rule": {
+          "action": "Conditionals / Hard",
+          "topic": "Conditionals",
+          "difficulty": "Hard",
+          "mastery": "Medium",
+          "prerequisites": [
+            "Variables"
+          ],
+          "q": 0.14924867383645746,
+          "alternative": "Loops / Hard",
+          "alternative_q": 0.14538468953448086,
+          "margin": 0.0038639843019765974,
+          "seen_state": true,
+          "tie": false
+        },
+        "counterfactual": {
+          "feature": "Conditionals",
+          "from": "Medium",
+          "to": "High",
+          "new_action": "Loops / Medium",
+          "new_action_id": 7,
+          "state": "2212:2:1",
+          "seen_state": true
+        },
+        "action_id": 5
+      }
+    },
+    {
+      "learner": 1902100000,
+      "step": 9,
+      "mastery": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "budget": 1,
+      "recent": 0,
+      "topic_agent": "Loops",
+      "practice_agent": "Easy",
+      "correct": true,
+      "reward": 0.12,
+      "after": [
+        2,
+        1,
+        2,
+        2
+      ],
+      "explanation": {
+        "rule": {
+          "action": "Loops / Easy",
+          "topic": "Loops",
+          "difficulty": "Easy",
+          "mastery": "Medium",
+          "prerequisites": [
+            "Variables"
+          ],
+          "q": 0.08499783699057413,
+          "alternative": "Conditionals / Easy",
+          "alternative_q": 0.07401706498622919,
+          "margin": 0.01098077200434494,
+          "seen_state": true,
+          "tie": false
+        },
+        "counterfactual": {
+          "feature": "Loops",
+          "from": "Medium",
+          "to": "High",
+          "new_action": "Conditionals / Easy",
+          "new_action_id": 3,
+          "state": "2122:0:1",
+          "seen_state": true
+        },
+        "action_id": 6
+      }
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "phase": 2,
+  "lambda": 0.08,
+  "beta": 0.6,
+  "seeds": [
+    21
+  ],
+  "episodes_per_seed": 2500,
+  "learners_per_seed": 180,
+  "summary": [
+    {
+      "method": "Fixed",
+      "initial_mastery": 0.32222222222222224,
+      "final_mastery": 0.8902777777777777,
+      "gain": 0.5680555555555555,
+      "success": 0.5944444444444444,
+      "steps": 6.516666666666667,
+      "time_used": 13.033333333333333,
+      "reward": 0.8595555555555555,
+      "correct_rate": 0.792691798941799,
+      "success_sd": 0,
+      "gain_sd": 0
+    },
+    {
+      "method": "Rule-based",
+      "initial_mastery": 0.32222222222222224,
+      "final_mastery": 0.9326388888888889,
+      "gain": 0.6104166666666667,
+      "success": 0.65,
+      "steps": 6.738888888888889,
+      "time_used": 13.938888888888888,
+      "reward": 0.9307222222222221,
+      "correct_rate": 0.7835894660894661,
+      "success_sd": 0,
+      "gain_sd": 0
+    },
+    {
+      "method": "Q-Learning",
+      "initial_mastery": 0.32222222222222224,
+      "final_mastery": 0.9284722222222223,
+      "gain": 0.60625,
+      "success": 0.6777777777777778,
+      "steps": 7.072222222222222,
+      "time_used": 13.238888888888889,
+      "reward": 0.9467222222222221,
+      "correct_rate": 0.7955353134519801,
+      "success_sd": 0,
+      "gain_sd": 0
+    },
+    {
+      "method": "SARSA",
+      "initial_mastery": 0.32222222222222224,
+      "final_mastery": 0.9347222222222222,
+      "gain": 0.6125,
+      "success": 0.7666666666666667,
+      "steps": 6.955555555555556,
+      "time_used": 12.511111111111111,
+      "reward": 1.0099444444444443,
+      "correct_rate": 0.8172355884855885,
+      "success_sd": 0,
+      "gain_sd": 0
+    }
+  ],
+  "groups": [
+    {
+      "method": "Fixed",
+      "group": "Foundation",
+      "initial_mastery": 0.12916666666666668,
+      "final_mastery": 0.79375,
+      "gain": 0.6645833333333333,
+      "success": 0.3,
+      "steps": 7.766666666666667,
+      "time_used": 15.533333333333333,
+      "reward": 0.7669166666666667,
+      "correct_rate": 0.7321428571428571
+    },
+    {
+      "method": "Fixed",
+      "group": "Mixed",
+      "initial_mastery": 0.33125,
+      "final_mastery": 0.9,
+      "gain": 0.56875,
+      "success": 0.6,
+      "steps": 6.666666666666667,
+      "time_used": 13.333333333333334,
+      "reward": 0.8620833333333333,
+      "correct_rate": 0.7916071428571428
+    },
+    {
+      "method": "Fixed",
+      "group": "Advanced",
+      "initial_mastery": 0.50625,
+      "final_mastery": 0.9770833333333333,
+      "gain": 0.4708333333333333,
+      "success": 0.8833333333333333,
+      "steps": 5.116666666666666,
+      "time_used": 10.233333333333333,
+      "reward": 0.9496666666666667,
+      "correct_rate": 0.8543253968253969
+    },
+    {
+      "method": "Rule-based",
+      "group": "Foundation",
+      "initial_mastery": 0.12916666666666668,
+      "final_mastery": 0.8833333333333333,
+      "gain": 0.7541666666666667,
+      "success": 0.45,
+      "steps": 8.4,
+      "time_used": 15.866666666666667,
+      "reward": 0.9448333333333333,
+      "correct_rate": 0.7614069264069264
+    },
+    {
+      "method": "Rule-based",
+      "group": "Mixed",
+      "initial_mastery": 0.33125,
+      "final_mastery": 0.9354166666666667,
+      "gain": 0.6041666666666666,
+      "success": 0.6333333333333333,
+      "steps": 6.7,
+      "time_used": 14.283333333333333,
+      "reward": 0.91275,
+      "correct_rate": 0.7687199374699375
+    },
+    {
+      "method": "Rule-based",
+      "group": "Advanced",
+      "initial_mastery": 0.50625,
+      "final_mastery": 0.9791666666666666,
+      "gain": 0.47291666666666665,
+      "success": 0.8666666666666667,
+      "steps": 5.116666666666666,
+      "time_used": 11.666666666666666,
+      "reward": 0.9345833333333333,
+      "correct_rate": 0.8206415343915344
+    },
+    {
+      "method": "Q-Learning",
+      "group": "Foundation",
+      "initial_mastery": 0.12916666666666668,
+      "final_mastery": 0.8666666666666667,
+      "gain": 0.7375,
+      "success": 0.43333333333333335,
+      "steps": 8.716666666666667,
+      "time_used": 15.266666666666667,
+      "reward": 0.9211666666666666,
+      "correct_rate": 0.7586063011063011
+    },
+    {
+      "method": "Q-Learning",
+      "group": "Mixed",
+      "initial_mastery": 0.33125,
+      "final_mastery": 0.9375,
+      "gain": 0.60625,
+      "success": 0.7,
+      "steps": 7.066666666666666,
+      "time_used": 13.716666666666667,
+      "reward": 0.9576666666666667,
+      "correct_rate": 0.7851821789321789
+    },
+    {
+      "method": "Q-Learning",
+      "group": "Advanced",
+      "initial_mastery": 0.50625,
+      "final_mastery": 0.98125,
+      "gain": 0.475,
+      "success": 0.9,
+      "steps": 5.433333333333334,
+      "time_used": 10.733333333333333,
+      "reward": 0.9613333333333333,
+      "correct_rate": 0.8428174603174603
+    },
+    {
+      "method": "SARSA",
+      "group": "Foundation",
+      "initial_mastery": 0.12916666666666668,
+      "final_mastery": 0.8729166666666667,
+      "gain": 0.74375,
+      "success": 0.6,
+      "steps": 8.383333333333333,
+      "time_used": 14.716666666666667,
+      "reward": 1.0301666666666667,
+      "correct_rate": 0.7919701132201132
+    },
+    {
+      "method": "SARSA",
+      "group": "Mixed",
+      "initial_mastery": 0.33125,
+      "final_mastery": 0.94375,
+      "gain": 0.6125,
+      "success": 0.7666666666666667,
+      "steps": 7.116666666666666,
+      "time_used": 12.716666666666667,
+      "reward": 1.0089166666666667,
+      "correct_rate": 0.8064165464165464
+    },
+    {
+      "method": "SARSA",
+      "group": "Advanced",
+      "initial_mastery": 0.50625,
+      "final_mastery": 0.9875,
+      "gain": 0.48125,
+      "success": 0.9333333333333333,
+      "steps": 5.366666666666666,
+      "time_used": 10.1,
+      "reward": 0.9907499999999999,
+      "correct_rate": 0.8533201058201059
+    }
+  ],
+  "validation": [],
+  "xai": {
+    "Q-Learning": [
+      {
+        "seed": 21,
+        "decisions": 1273,
+        "rule_agreement": 1273,
+        "seen_states": 1273,
+        "counterfactuals": 1271,
+        "counterfactual_agreement": 1271,
+        "counterfactual_seen": 1186
+      }
+    ],
+    "SARSA": [
+      {
+        "seed": 21,
+        "decisions": 1252,
+        "rule_agreement": 1252,
+        "seen_states": 1252,
+        "counterfactuals": 1251,
+        "counterfactual_agreement": 1251,
+        "counterfactual_seen": 1173
+      }
+    ]
+  },
+  "timing": [
+    {
+      "method": "Q-Learning",
+      "seed": 21,
+      "seconds": 0.24866803699990214,
+      "states": 428
+    },
+    {
+      "method": "SARSA",
+      "seed": 21,
+      "seconds": 0.17005965799990008,
+      "states": 429
+    }
+  ],
+  "elapsed_seconds": 0.6295712460000686
+}

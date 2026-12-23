@@ -1,0 +1,13 @@
+test_agents_joint_argmax (test_engine.EngineTests.test_agents_joint_argmax) ... ok
+test_baselines_and_eval (test_engine.EngineTests.test_baselines_and_eval) ... ok
+test_budget_and_terminal (test_engine.EngineTests.test_budget_and_terminal) ... ok
+test_explanation_replay (test_engine.EngineTests.test_explanation_replay) ... ok
+test_prerequisites (test_engine.EngineTests.test_prerequisites) ... ok
+test_q_update (test_engine.EngineTests.test_q_update) ... ok
+test_reproducible_training (test_engine.EngineTests.test_reproducible_training) ... ok
+test_transition (test_engine.EngineTests.test_transition) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.073s
+
+OK
