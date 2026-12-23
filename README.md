@@ -8,6 +8,17 @@ AdaptiveLearn pairs a topic recommendation with a difficulty level. Answer a que
 
 ![Mixed learner workspace showing Variables, topic mastery, and agent activity](docs/images/workspace.jpg)
 
+[Download the full website walkthrough · MP4 · 2 min 48 s](https://github.com/Ahmedosamaa1/AdaptiveLearn/raw/refs/heads/main/docs/AdaptiveLearn-Walkthrough.mp4)
+
+| Time | In the app |
+| --- | --- |
+| 0:00 | Inspect the learner profile and take the eight-question diagnostic |
+| 0:34 | Start practice, inspect the recommendation and export a session |
+| 0:59 | Replay a different mastery level and explain a past decision |
+| 1:19 | Run a Phase 2 simulation with SARSA |
+| 1:36 | Compare experiments, train Phase 3 and inspect validation results |
+| 2:24 | Launch a newly trained policy and download the final report |
+
 ## Follow one answer through the system
 
 Start Phase 3 with the **Mixed** profile and **Q-Learning**. Open **Why this?** to compare Variables / Medium with the best eligible alternative. Then try the first question.
