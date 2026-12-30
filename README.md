@@ -1,14 +1,50 @@
 # AdaptiveLearn
 
+[**Open the live demo**](https://ahmedosamaa1.github.io/AdaptiveLearn/) · [Quick tour](https://ahmedosamaa1.github.io/AdaptiveLearn/#tour) · [Sample classroom](https://ahmedosamaa1.github.io/AdaptiveLearn/#classroom) · [Download full project](https://github.com/Ahmedosamaa1/AdaptiveLearn/archive/refs/heads/main.zip) · [21-second preview](docs/AdaptiveLearn-preview.mp4)
+
+AdaptiveLearn helps a Python beginner decide what to practise next. Answer a question in **Workspace**, select **Why this?**, then use **Decisions** to see how another mastery level would change the recommendation. Try the **Classroom** sample without creating an account.
+
+The public demo runs in the browser. Guest progress stays in browser storage. The sample classroom runs in memory. Shared accounts, classroom records and live model training require the local Python launcher. Research outcomes reflect simulated learners only.
+
+| Student dashboard | Teacher dashboard |
+| --- | --- |
+| ![Student](docs/images/student.jpg) | ![Teacher](docs/images/teacher.jpg) |
+| ![Classroom test](docs/images/classroom.png) | ![Gradebook test](docs/images/gradebook.png) |
+
+All classroom screenshots use test accounts.
+
+
+## Classroom edition
+
+Run **Start Classroom.cmd** or `python web/server.py --classroom` and open http://127.0.0.1:8765/#classroom. The Python service listens on loopback only. Use two separate browser contexts on this computer for the teacher and student. For a temporary offline example, open Classroom → Try a sample class.
+
+Teachers create named classes, select a cover, publish assignments and announcements, inspect completion and individual answers, leave private feedback and export a CSV gradebook. Students join by code, resume unfinished work before the deadline, post in class discussions and review grades. Membership is separate from voluntary practice summaries. Classwork scores come from the server. Each assignment allows one attempt, and the last answer submits it. Class data refreshes on focus or every 20 seconds when idle. Press Refresh for an immediate update.
+
+Adaptive homework uses the stored Phase 3 Q-Learning table and a four-question task-specific state. Initial levels may come from the student's saved practice profile. A fixed-topic assignment restricts difficulty selection to that topic. Equal scores fall back to mastery level. Full mastery falls back to hard review. Teacher quizzes use 1–10 custom questions, each with three choices. No proctoring or identity verification is provided. Use this for formative practice.
+
+Run `py -B web/tests/test_classroom.py` to check role, deadline and grade isolation. Run `node web/tests/classroom.cjs` to exercise two accounts in Chrome. The class database is external to this package. Back it up with the service stopped.
+
+
+Use the Research menu to switch between the original four research tabs, the student dashboard and the teacher dashboard. This menu also opens Classroom, Simulator and Training. Switching views keeps the current session.
+
+Extract all files and run **Start AdaptiveLearn.cmd** on Windows or use Python 3.10+ with `python web/server.py`. Open http://127.0.0.1:8765 on the same computer. The server uses the Python standard library. For the portable guest edition open **AdaptiveLearn.html** directly. The offline edition includes Skulpt 1.2.0, both trained policies, reports and all course content.
+
+- **Workspace · Placement · Study path · Practice** cover a diagnostic, bilingual notes, prerequisites and 36 practice items. Mixed is a demo profile. Take placement for a personal starting point.
+- **Code lab · Review · Progress** provide four output challenges, retries and the latest 20 archived sessions. Code runs in an isolated browser worker with a time limit. Use trusted personal snippets. Output matching is for practice only.
+- **Classroom** stores separate student and teacher accounts. Create a teacher to obtain a code. Students share their latest practice summary by entering that code. Teachers see usernames, totals, levels and timestamps. Practice summaries are self-reported and kept apart from graded assignments. The local SQLite store defaults to %LOCALAPPDATA%/AdaptiveLearn/classes.sqlite on Windows. Override ADAPTIVE_DB for testing. No cloud sync, password recovery or remote access. Sign out on shared computers.
+- **Simulator · Decisions · Experiments · Training · Project** retain the research workflow. Evaluation results are synthetic.
+
+Rebuild with `py web/build.py` after editing the source. Browser tests require Chrome and Playwright. Run `node web/tests/academy.cjs` from the project root on Windows. Original research reports and video describe the earlier interface.
+
 **What should a Python learner practise next, and why?**
 
 AdaptiveLearn pairs a topic recommendation with a difficulty level. Answer a question, see how the next recommendation changes, then replay the same learner state under two reinforcement learning policies.
 
-[Download the offline app](https://github.com/Ahmedosamaa1/AdaptiveLearn/raw/refs/heads/main/AdaptiveLearn.html) · [Final report](Phases/Phase%203/Phase_3_Final_Report.pdf) · [Experiment data](Phases/Phase%203/Experimental%20Results) · [Training engine](Phases/Phase%203/Source%20Code/engine.py)
+[Open the portable app](AdaptiveLearn.html) · [Final report](Phases/Phase%203/Phase_3_Final_Report.pdf) · [Experiment data](Phases/Phase%203/Experimental%20Results) · [Training engine](Phases/Phase%203/Source%20Code/engine.py)
 
 ![Mixed learner workspace showing Variables, topic mastery, and agent activity](docs/images/workspace.jpg)
 
-[Download the full website walkthrough · MP4 · 2 min 48 s](https://github.com/Ahmedosamaa1/AdaptiveLearn/raw/refs/heads/main/docs/AdaptiveLearn-Walkthrough.mp4)
+[Original research edition walkthrough · MP4 · 2 min 48 s](https://github.com/Ahmedosamaa1/AdaptiveLearn/raw/refs/heads/main/docs/AdaptiveLearn-Walkthrough.mp4)
 
 | Time | In the app |
 | --- | --- |
@@ -64,7 +100,7 @@ Extract the complete ZIP before using the local server. Open **AdaptiveLearn.htm
 1. Choose **Take diagnostic** for an eight-question placement test or **New session** for a preset profile.
 2. Use **Practice** to answer questions or **Simulation** to run a synthetic learner. Phase 2 supports simulation. Phase 3 also supports practice.
 3. Switch between Q-Learning and SARSA on the same state. Open **Decisions** to inspect policy evidence or try a counterfactual without changing the session.
-4. Compare methods in **Experiments** and download the reports from **Project**. Export the session before refreshing or starting again.
+4. Compare methods in **Experiments** and download the reports from **Project**. Guest sessions persist in browser storage. Signed-in sessions save to the local database.
 
 ## Train locally
 
@@ -109,4 +145,13 @@ The evaluation uses synthetic learners. Practice uses a small reusable question 
 
 ## Live training
 Open Experiments from the local launcher. Test & train streams Python events from the engine tests, Phase 3 validation, training and evaluation. Episode counters advance after each completed seed for each algorithm. Evaluation counts all four methods. The charts retain the previous data until the response completes. Open Execution log for the per-seed record, then Use trained policies to start a new Mixed simulation with a returned seed-21 table. Export a previous session before replacing it.
+
+
+
+
+## Interactive scenes
+
+The balloon follows the current mastery score, the target reflects the latest practice answer and the train advances with simulated spending. The teacher view shows a hillside school at dusk. A survey plane marks the placement screen. Use the pause button to stop animations. Inspect actions in Decisions, step through Study path examples, select a recent answer in Progress, and scrub checkpoints under Training. Run node web/tests/expedition.cjs for the motion and layout checks.
+
+
 

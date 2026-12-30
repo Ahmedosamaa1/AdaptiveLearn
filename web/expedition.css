@@ -1,0 +1,896 @@
+.ridge {
+  background: #113839;
+  min-height: 310px;
+}
+.ridge > div {
+  width: 53%;
+  position: relative;
+  z-index: 1;
+  padding: 34px 0 34px 38px;
+}
+.ridge aside {
+  width: 48%;
+  overflow: hidden;
+}
+.ridge aside svg.vista {
+  inset: 0;
+  transform: none;
+  overflow: visible;
+}
+.ridge aside:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #113839, transparent 23%);
+}
+.ridge h1 {
+  font-size: clamp(42px, 4.65vw, 68px);
+  line-height: 0.98;
+}
+.ridge p {
+  max-width: 490px;
+  color: #d9eee5;
+}
+.ridge .primary {
+  min-height: 48px;
+}
+#motion.scenePause {
+  position: fixed;
+  bottom: 16px;
+  right: 14px;
+  z-index: 4;
+  background: #14373a;
+  color: #ffefd2;
+  border: 1px solid #79a999;
+  box-shadow: 0 3px 8px #08232725;
+}
+@keyframes sail {
+  50% {
+    transform: translate(8px, -10px) rotate(2deg);
+  }
+}
+@keyframes breeze {
+  from {
+    transform: translateX(-42px);
+  }
+  to {
+    transform: translateX(49px);
+  }
+}
+@keyframes blinkStar {
+  50% {
+    opacity: 0.3;
+  }
+}
+@keyframes findNorth {
+  0%,
+  100% {
+    transform: rotate(-25deg);
+  }
+  40% {
+    transform: rotate(38deg);
+  }
+  54% {
+    transform: rotate(27deg);
+  }
+  68% {
+    transform: rotate(31deg);
+  }
+}
+@keyframes sweepSky {
+  from {
+    transform: rotate(12deg);
+  }
+  to {
+    transform: rotate(32deg);
+  }
+}
+@keyframes shootArrow {
+  0%,
+  10% {
+    transform: translate(-450px, 0);
+    opacity: 0;
+  }
+  16% {
+    opacity: 1;
+  }
+  29% {
+    transform: translate(4px, 0);
+  }
+  32%,
+  89% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes march {
+  to {
+    stroke-dashoffset: -65;
+  }
+}
+@keyframes revealValue {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes stamp {
+  from {
+    opacity: 0.1;
+    transform: translateY(6px) scale(0.96);
+  }
+}
+@keyframes trainRide {
+  50% {
+    transform: translateY(-0.65px);
+  }
+}
+@keyframes moveSignal {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: 96%;
+    opacity: 0;
+  }
+}
+@keyframes paperWave {
+  50% {
+    transform: skewY(-9deg) scaleX(0.8);
+  }
+}
+@keyframes checkIn {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+.float {
+  animation: sail 5s ease-in-out infinite;
+}
+.wind,
+.book > .print > path:first-of-type {
+  animation: breeze 21s ease-in-out infinite alternate;
+}
+.dash {
+  animation: march 5s linear infinite;
+}
+.scan {
+  animation: sweepSky 7s ease-in-out infinite alternate;
+}
+.needle {
+  animation: findNorth 5s ease-in-out infinite;
+}
+.star {
+  animation: blinkStar 3s ease-in-out infinite;
+}
+.arrowFlight {
+  animation: shootArrow 4.6s cubic-bezier(0.2, 0.55, 0.2, 1) infinite;
+}
+.train {
+  animation: trainRide 0.8s ease-in-out infinite;
+}
+.book > .print > path[fill="#fb4826"] {
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: paperWave 2.6s ease-in-out infinite;
+}
+.report:hover .cover {
+  transform: rotate(-3deg) translateY(-4px);
+}
+.report .cover {
+  transition: transform 0.25s;
+}
+.meter i,
+.breakdown button:before,
+.quizbar .on:last-of-type {
+  transform-origin: left;
+  animation: revealValue 0.8s cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+.scoreRibbon {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+}
+.scoreRibbon button {
+  justify-content: flex-start;
+  gap: 14px;
+  text-align: left;
+  padding: 19px 22px;
+  border: 1px solid #b5c8bf;
+  border-radius: 15px;
+  box-shadow: 0 2px #c1c9bb;
+}
+.scoreRibbon small,
+.scoreRibbon b {
+  display: block;
+}
+.scoreRibbon b {
+  font-size: 22px;
+  line-height: 1.15;
+  margin-top: 5px;
+}
+.recordLine,
+.curveBox,
+.classBars,
+.shareStrip {
+  border-radius: 18px;
+  border: 1px solid #c3cbbf;
+  background: var(--paper);
+  padding: 24px;
+  margin: 18px 0;
+}
+.recordLine p,
+.classBars p {
+  margin: 8px 0 14px;
+  overflow-wrap: anywhere;
+}
+.historyCells {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 7px;
+}
+.historyCells > * {
+  border: 0;
+  box-shadow: none;
+  min-height: 36px;
+  background: #eaece3;
+  border-radius: 8px;
+  padding: 0;
+}
+.historyCells .good {
+  background: #afe5ce;
+}
+.historyCells .miss {
+  background: #ffbb97;
+}
+.historyCells button,
+.actionMap button {
+  animation: stamp 0.35s var(--lag) backwards;
+}
+.matrixHead {
+  margin-top: 20px;
+  padding: 15px 0 0;
+  border-top: 1px solid #cdbf9f;
+}
+.actionMap {
+  display: grid;
+  grid-template-columns: 1.25fr repeat(3, 1fr);
+  gap: 6px;
+  align-items: center;
+  margin: 12px 0;
+}
+.actionMap small:not(:first-child) {
+  text-align: center;
+}
+.actionMap button {
+  min-height: 33px;
+  padding: 0;
+  box-shadow: none;
+  border: 1px solid #ccc5ac;
+  font-variant-numeric: tabular-nums;
+}
+.actionMap .winner {
+  background: #133d3c;
+  color: #ffecb0;
+}
+.actionMap .excluded {
+  background: #ecdfc4;
+  color: #766c5b;
+}
+#inspect {
+  min-height: 24px;
+}
+.traceLesson {
+  padding: 16px;
+  border-radius: 13px;
+  background: #ebf2e8;
+}
+.traceCode,
+.runner,
+.shareStrip {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+}
+.traceCode {
+  margin: 8px 0;
+  flex-wrap: wrap;
+}
+.traceCode b {
+  color: #116b58;
+  animation: stamp 0.4s ease-out;
+}
+.traceCode svg {
+  animation: breeze 2s ease infinite alternate;
+  animation-name: traceArrow;
+}
+@keyframes traceArrow {
+  50% {
+    transform: translateX(5px);
+  }
+}
+.runner,
+.shareStrip {
+  border-radius: 12px;
+  background: #153a3c;
+  color: #fff2c8;
+  padding: 14px 18px;
+}
+.runner i,
+.transfer {
+  flex: 1;
+  position: relative;
+  height: 2px;
+  background: #46736e;
+}
+.runner i:after,
+.transfer i {
+  content: "";
+  position: absolute;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  background: #ffaf68;
+  border-radius: 50%;
+  left: 0;
+}
+.runner.running i:after,
+.transfer i {
+  animation: moveSignal 1.8s ease-in-out infinite;
+}
+.transfer:last-of-type i {
+  animation-delay: 0.9s;
+}
+.runner.passed i:after,
+.runner.failed i:after {
+  left: auto;
+  right: 0;
+  background: #98edc7;
+}
+.runner.failed i:after {
+  background: #ff9469;
+}
+.runner.passed i,
+.runner.failed i {
+  animation: revealValue 0.65s;
+  transform-origin: left;
+  background: #a5efd0;
+}
+.runner.failed i {
+  background: #ff9261;
+}
+[data-view="review"] form p:not(:empty),
+#verdict:not(:empty) {
+  animation: checkIn 0.4s ease-out;
+}
+[data-view="review"] form.accepted {
+  background: #e7f6e9;
+  padding: 14px;
+  border-radius: 12px;
+}
+[data-view="review"] form.accepted p {
+  color: #145944;
+}
+.curveBox {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr;
+  align-items: center;
+  gap: 30px;
+}
+.curveBox input {
+  width: 100%;
+  accent-color: #d64e29;
+  margin: 20px 0;
+}
+#curveValues > * {
+  margin: 5px 0;
+}
+.breakdown {
+  display: grid;
+  grid-template-columns: 145px 1fr;
+  align-items: center;
+  margin: 8px 0;
+}
+.breakdown > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.breakdown button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #cbd6c9;
+  box-shadow: none;
+  background: #f6f5ec;
+}
+.breakdown button:before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--fill);
+  background: var(--tone);
+  z-index: -1;
+}
+.paused
+  :is(
+    .meter i,
+    .breakdown button:before,
+    .historyCells button,
+    .actionMap button,
+    .traceCode b,
+    .runner i,
+    .arrowFlight,
+    .quizbar i,
+    #verdict,
+    form p
+  ) {
+  animation: none !important;
+}
+@media (max-width: 970px) {
+  .ridge > div {
+    padding: 24px 0 24px 24px;
+  }
+  .scoreRibbon button {
+    padding: 13px;
+    gap: 9px;
+  }
+  .scoreRibbon small {
+    font-size: 12px;
+  }
+  .scoreRibbon b {
+    font-size: 18px;
+  }
+}
+@media (max-width: 760px) {
+  .ridge {
+    display: block;
+    min-height: 0;
+  }
+  .ridge > div {
+    width: 100%;
+    padding: 23px;
+  }
+  .ridge aside {
+    display: block;
+    width: 100%;
+    height: clamp(160px, 50vw, 260px);
+  }
+  .ridge aside:after {
+    background: linear-gradient(#113839, transparent 16%);
+  }
+  .ridge aside svg.vista {
+    transform: scale(1.04);
+  }
+  .ridge h1 {
+    font-size: 39px;
+  }
+  .scoreRibbon {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .scoreRibbon button {
+    padding: 12px 8px;
+  }
+  .scoreRibbon .tile {
+    width: 30px;
+    height: 30px;
+    min-width: 0;
+  }
+  .historyCells {
+    grid-template-columns: repeat(8, 1fr);
+  }
+  .curveBox,
+  .breakdown {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .curveBox,
+  .recordLine,
+  .classBars {
+    padding: 15px;
+  }
+  .breakdown button {
+    padding: 0 3px;
+    font-size: 12px;
+  }
+  .actionMap {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .actionMap button {
+    font-size: 11px;
+  }
+  .shareStrip,
+  .runner {
+    gap: 8px;
+    padding: 12px;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .report:hover .cover {
+    transform: none;
+  }
+}
+.academy .meter i:only-child,
+details .meter i:only-child {
+  flex: none;
+}
+.vistaLabel {
+  position: absolute;
+  bottom: 16px;
+  right: 20px;
+  color: #fff9df;
+  font-size: 13px;
+  font-weight: bold;
+  z-index: 2;
+  background: #0c2e30df;
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: 1px solid #ffffff35;
+}
+@keyframes glideRail {
+  from {
+    transform: translateX(var(--travel));
+  }
+}
+.railSlide {
+  animation: glideRail 1.12s ease-in-out;
+}
+.dialProgress {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.dialProgress span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background:
+    radial-gradient(circle, #fffdf4 54%, transparent 56%),
+    conic-gradient(#f96836 var(--progress), #dce8de 0);
+  border-radius: 50%;
+  font-weight: bold;
+  animation: stamp 0.3s;
+}
+.paused .railSlide,
+.paused .dialProgress span,
+.paused .breakdown button:before {
+  animation: none !important;
+}
+.paused *:before,
+.paused *:after {
+  animation-play-state: paused !important;
+}
+@media (max-width: 760px) {
+  .vistaLabel {
+    font-size: 11px;
+    bottom: 7px;
+    right: 10px;
+    padding: 4px 10px;
+  }
+}
+/* Wide travel prints share the original workspace's paper and ink. */
+.ridge {
+  background: #fff2d3;
+  color: #142f31;
+  min-height: clamp(320px, 27vw, 369px);
+  border: 1px solid #203d40;
+  box-shadow: 0 3px #16383b;
+}
+.ridge > div {
+  width: 47%;
+  padding: 32px 0 32px 4%;
+}
+.ridge h1 {
+  font-size: clamp(45px, 5.3vw, 78px);
+  letter-spacing: -0.025em;
+}
+.ridge p {
+  color: #203f43;
+  font-size: 16px;
+  line-height: 1.45;
+  max-width: 435px;
+}
+.ridge small {
+  color: #95411f;
+}
+.ridge small:before {
+  content: "///";
+  font: 900 17px Barlow;
+  margin-right: 11px;
+  color: #ef572d;
+}
+.ridge aside {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.ridge aside canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.ridge aside svg.vista {
+  width: 55%;
+  height: 100%;
+  inset: 0 0 0 auto;
+  transform: none;
+}
+.ridge aside:after {
+  background: none;
+}
+.ridge.nightPrint {
+  background: #11243a;
+  color: #ffefd1;
+}
+.nightPrint p {
+  color: #f6ecd6;
+}
+.nightPrint small {
+  color: #ffbe78;
+}
+.ridge button:not(.primary) {
+  background: #fff8e6;
+}
+.ridge .vistaLabel {
+  bottom: 12px;
+  right: 14px;
+}
+.surveyFlight {
+  animation: flyPass 9s ease-in-out infinite alternate;
+}
+@keyframes flyPass {
+  from {
+    transform: translate(-65px, 16px) rotate(-2deg);
+  }
+  to {
+    transform: translate(80px, -25px) rotate(3deg);
+  }
+}
+.propeller {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: prop 0.105s linear infinite alternate;
+}
+@keyframes prop {
+  to {
+    transform: scaleY(0.08);
+  }
+}
+.pennant {
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: paperWave 1.4s ease-in-out infinite;
+}
+.ridge .float {
+  animation-duration: 6.4s;
+}
+@media (max-width: 980px) and (min-width: 761px) {
+  .ridge > div {
+    width: 51%;
+    padding: 21px;
+  }
+  .ridge p {
+    font-size: 14px;
+  }
+  .ridge aside:after {
+    background: linear-gradient(90deg, #fff2d3 15%, transparent 64%);
+  }
+  .nightPrint aside:after {
+    background: linear-gradient(90deg, #11243a 15%, transparent 64%);
+  }
+}
+@media (max-width: 760px) {
+  .ridge {
+    min-height: 0;
+  }
+  .ridge > div {
+    padding: 22px 22px 0;
+    width: 100%;
+  }
+  .ridge p {
+    font-size: 15px;
+    margin-bottom: 15px;
+  }
+  .ridge h1 {
+    font-size: 40px;
+  }
+  .ridge aside {
+    position: relative;
+    display: block;
+    height: auto;
+    aspect-ratio: 660/370;
+    margin-top: 10px;
+  }
+  .ridge aside canvas {
+    width: 181.818%;
+    left: auto;
+    right: 0;
+  }
+  .ridge aside svg.vista {
+    width: 100%;
+  }
+  .ridge aside:after {
+    background: linear-gradient(#fff2d3, transparent 22%);
+  }
+  .nightPrint aside:after {
+    background: linear-gradient(#11243a, transparent 22%);
+  }
+  .ridge .vistaLabel {
+    bottom: 6px;
+    right: 8px;
+  }
+}
+
+.ridge aside svg.vista {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 15%);
+}
+[data-view="simulation"] .ridge aside svg.vista {
+  mask-image: linear-gradient(90deg, transparent, #000 20%);
+}
+@media (max-width: 760px) {
+  .ridge aside svg.vista,
+  [data-view="simulation"] .ridge aside svg.vista {
+    mask-image: none;
+  }
+}
+#tools {
+  gap: 9px;
+}
+#tools #switcher {
+  background: none;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0 2px;
+  color: #fff4d6;
+  font-size: 15px;
+  font-weight: 700;
+  gap: 8px;
+  min-height: 38px;
+}
+#tools #switcher svg {
+  color: #b7d3ce;
+  transition: transform 0.22s;
+}
+body:has(#areas:popover-open) #switcher svg {
+  transform: rotate(180deg);
+}
+#tools .avatar {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #ffe6ad;
+  color: #143235;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px #102e31,
+    0 0 0 3px #628481;
+  border: 0;
+  width: 35px;
+  height: 35px;
+  min-height: 35px;
+  min-width: 35px;
+  padding: 0;
+  font-size: 13px;
+}
+#tools .avatar .print {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+#tools #switcher:hover {
+  color: #ffbf79;
+  transform: none;
+}
+#areas {
+  padding: 12px;
+  width: min(300px, 92vw);
+  border-radius: 18px;
+}
+#areas > small {
+  display: block;
+  margin: 5px 12px 10px;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 1.6px;
+}
+#areas button {
+  font-weight: 600;
+  min-height: 43px;
+}
+#areas .selectedArea {
+  background: #dfede5;
+  color: #115447;
+}
+#areas .selectedArea svg:last-child {
+  margin-left: auto;
+}
+#areas button:nth-child(5) {
+  border: 0;
+  margin: 0;
+  border-radius: 9px;
+}
+#areas button:nth-child(6),
+#areas .menuFoot {
+  border-top: 1px solid #d3ded6;
+  margin-top: 6px;
+  padding-top: 5px;
+  border-radius: 0;
+}
+@media (max-width: 550px) {
+  #tools #switcher {
+    font-size: 13px;
+    gap: 4px;
+  }
+  #tools .avatar {
+    width: 30px;
+    height: 30px;
+    min-height: 30px;
+    min-width: 30px;
+  }
+}
+@keyframes chimneyRise {
+  0% {
+    transform: translate(0, -2px) scale(0.48);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.32;
+  }
+  66% {
+    opacity: 0.14;
+  }
+  100% {
+    transform: translate(55px, -84px) scale(2.25);
+    opacity: 0;
+  }
+}
+@keyframes waveSchool {
+  0%,
+  100% {
+    transform: skewY(-6deg) scaleX(0.83);
+  }
+  50% {
+    transform: skewY(8deg) scaleX(1.03);
+  }
+}
+.chimney {
+  animation: chimneyRise 9s linear infinite;
+  opacity: 0;
+}
+.schoolFlag {
+  animation: waveSchool 1.7s ease-in-out infinite;
+}
+.eveningMist {
+  animation: breeze 26s ease-in-out infinite alternate;
+}
+.ridge.nightPrint aside svg.vista {
+  height: 100%;
+  width: 55%;
+}
+@media (max-width: 760px) {
+  .ridge.nightPrint aside svg.vista {
+    width: 100%;
+  }
+}

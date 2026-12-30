@@ -100,7 +100,14 @@ function popup(title, body) {
   if (diagnostic && el.querySelector("#submit"))
     el.querySelector(".stack").insertAdjacentHTML(
       "afterbegin",
-      '<div class="quizbar">' +
+      '<div class="dialProgress"><span style="--progress:' +
+        (diagnostic.i + 1) * 45 +
+        'deg">' +
+        (diagnostic.i + 1) +
+        "</span><b>" +
+        "Question " +
+        (diagnostic.i + 1) +
+        ' of 8</b></div><div class="quizbar">' +
         Array.from(
           { length: 8 },
           (_, i) => '<i class="' + (diagnostic.i >= i ? "on" : "") + '"></i>',
@@ -125,6 +132,8 @@ $("modal").onclose = () => {
 function go(i) {
   stop();
   page = i;
+  if (ready && location.hash !== "#" + routes[i])
+    window.history.pushState(null, "", "#" + routes[i]);
   render();
   scrollTo(0, 0);
 }
@@ -136,6 +145,7 @@ function start(
   levels = null,
 ) {
   stop();
+  if (ready && history?.length) archiveSession();
   profile = p;
   alg = a;
   mode = m;
@@ -148,8 +158,9 @@ function start(
   history = [];
   feedback = "";
   diagnostic = null;
-  if (!levels) diagLog = [];
+  if (p !== "Diagnostic") diagLog = [];
   closeBox();
+  checkpoint();
   go(0);
 }
 function setup() {
@@ -298,7 +309,7 @@ function workspace() {
       .join("") +
     "</section>";
   return (
-    `<div class="between toolbar"><div class="row"><h2>Python fundamentals</h2><span class="trail">${icon("ChevronRight", 15)} ${profile} profile ${icon("ChevronRight", 15)} ${mode}</span></div><div class="row">${btn(alg + " " + icon("ChevronDown", 15), "policyMenu()", "Cpu") + btn("New session", "setup()", "Plus", "dark")}</div></div>
+    `<div class="between toolbar"><div class="row"><h2>Python fundamentals</h2><button class="guided" onclick="guidedTour()">Quick tour ${icon("ArrowUpRight",14)}</button><span class="trail">${icon("ChevronRight", 15)} ${profile} profile ${icon("ChevronRight", 15)} ${mode}</span></div><div class="row">${btn(alg + " " + icon("ChevronDown", 15), "policyMenu()", "Cpu") + btn("New session", "setup()", "Plus", "dark")}</div></div>
  <div class="board">${hero}${stats}</div>
  <div class="grid">${trailCards(e)}${radio(e)}</div>` +
     row(
@@ -334,6 +345,7 @@ function policyMenu() {
 }
 function changePolicy(i) {
   alg = Object.keys(Q)[i];
+  checkpoint();
   closeBox();
   render();
 }
@@ -436,13 +448,17 @@ const variants = [
 function practiceItem(a) {
   let t = (a / 3) | 0,
     d = a % 3;
-  if (
-    diagnostic ||
-    history.filter((h) => h.topic === TOP[t] && h.difficulty === DIF[d])
-      .length % 2
-  )
-    return bank[t][d];
-  let [q, o, answer] = variants[a];
+  if (diagnostic) return bank[t][d];
+  const count = [{ history }, ...journal]
+    .filter((r) => !r.mode || r.mode === "Practice")
+    .reduce(
+      (n, r) =>
+        n +
+        r.history.filter((h) => h.topic === TOP[t] && h.difficulty === DIF[d])
+          .length,
+      0,
+    );
+  const [q, o, answer] = [variants[a], ...drills[a]][count % 3];
   return { q, o, a: answer };
 }
 function question() {
@@ -452,7 +468,7 @@ function question() {
     q = practiceItem(a);
   popup(
     diagnostic
-      ? "Diagnostic · " + (diagnostic.i + 1) + " of 8"
+      ? "Placement diagnostic"
       : "Practice · Step " + (history.length + 1),
     row(tag(TOP[t]), tag(DIF[a % 3])) +
       "<h3>" +
@@ -499,7 +515,13 @@ function submitAnswer() {
     return;
   }
   step(ok);
-  Object.assign(history.at(-1), { question: q.q, answer: q.o[picked] });
+  Object.assign(history.at(-1), {
+    question: q.q,
+    answer: q.o[picked],
+    expected: q.o[q.a],
+    answeredAt: Date.now(),
+  });
+  checkpoint();
   popup(
     ok ? "Correct answer" : "Review your answer",
     "<h3>" +
@@ -534,6 +556,7 @@ function step(answer) {
   let h = history.at(-1);
   h.state = before;
   if (done(s)) stop();
+  if (answer === undefined) checkpoint();
   render();
   if (answer === undefined)
     toast(

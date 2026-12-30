@@ -94,20 +94,30 @@ function radio(e) {
 }
 function setHeader() {
   const nav = $("nav");
-  if (!nav.childElementCount) {
-    nav.innerHTML = pages
-      .map((name, i) => btn(name, "go(" + i + ")", symbols[i]))
+  const tabs = areaTabs();
+  if (nav.dataset.area !== area()) {
+    nav.dataset.area = area();
+    nav.innerHTML = tabs
+      .map((i) =>
+        btn(
+          i === 13 || i === 14 ? "Dashboard" : pages[i] || extra[i - 4],
+          "go(" + i + ")",
+          symbols[i] || extraIcons[i - 4],
+        ),
+      )
       .join("");
-    nav.setAttribute("aria-label", "Main");
+    nav.setAttribute("aria-label", area());
   }
+  const tabIndex = tabs.indexOf(page);
   let from = nav.querySelector(".active")?.getBoundingClientRect();
   Array.from(nav.children).forEach((el, i) => {
-    el.classList.toggle("active", page === i);
-    if (page === i) el.setAttribute("aria-current", "page");
+    el.classList.toggle("active", tabIndex === i);
+    if (tabIndex === i) el.setAttribute("aria-current", "page");
     else el.removeAttribute("aria-current");
   });
-  let active = nav.children[page],
-    to = active.getBoundingClientRect();
+  let active = nav.children[tabIndex],
+    to = active?.getBoundingClientRect();
+  if (!active) return;
   if (from && !paused && from.x !== to.x)
     active.animate(
       [
@@ -170,7 +180,9 @@ function labHeader(u) {
       " training seed" +
       (u.seeds.length > 1 ? "s" : "") +
       " · 16 study units",
-    '<label>Results<select '+(training?'disabled ':'')+'aria-label="Results phase" onchange="exp=Number(this.value.slice(-1));render()">' +
+    "<label>Results<select " +
+      (training ? "disabled " : "") +
+      'aria-label="Results phase" onchange="exp=Number(this.value.slice(-1));render()">' +
       options(["Phase 2", "Phase 3"], "Phase " + exp) +
       "</select></label>" +
       '<label>Learner group<select aria-label="Learner group" onchange="group=this.value;render()">' +
@@ -210,4 +222,3 @@ function project() {
  )}
  ${panel("Reward & limitations", '<code>Δ mastery points / 8 − 0.08 × cost / 16 + 0.6 × completion</code><p>The reward favors learning, accounts for the time cost and adds a bonus for finishing every topic.</p><div class="line"><h3>What the results measure</h3><p>Practice starts from a profile or an eight-question diagnostic. A correct practice response adds one level. Simulation uses probabilistic outcomes and hidden ability. The evaluation covers synthetic learners only.</p></div>')}</div>`;
 }
-

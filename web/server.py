@@ -17,6 +17,8 @@ class Site(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
     def do_GET(self):
+        if self.headers.get('Host')==address and self.path=='/health':
+            return self.send(b'AdaptiveLearn-Classroom-1','text/plain')
         if self.headers.get('Host')!=address or self.path!='/':
             return self.send_error(404)
         html=(ROOT/'AdaptiveLearn.html').read_text(encoding='utf8')
@@ -26,6 +28,21 @@ class Site(BaseHTTPRequestHandler):
         self.wfile.flush()
 
     def do_POST(self):
+        if self.path.startswith('/api/'):
+            if (self.headers.get('Host')!=address or self.headers.get('Origin')!='http://'+address
+                    or self.headers.get('X-Session')!=token):
+                return self.send_error(403)
+            from accounts import api
+            try:
+                size=int(self.headers.get('Content-Length',0))
+                if not 0<size<=1500000: return self.send_error(413)
+                payload=json.loads(self.rfile.read(size))
+                if not isinstance(payload,dict): raise ValueError('Invalid request.')
+                result=api(self.path[5:],payload,self.headers.get('X-Account',''))
+            except ValueError as error:
+                result={'error':str(error)}
+            return self.send(json.dumps(result).encode(),'application/json')
+
         if (self.headers.get('Host')!=address or self.headers.get('Origin')!='http://'+address
                 or self.headers.get('X-Session')!=token or self.path not in ('/run/2','/run/3')):
             return self.send_error(403)
@@ -86,11 +103,30 @@ if __name__=='__main__':
     if '--worker' in sys.argv:
         worker()
         sys.exit(0)
-    with ThreadingHTTPServer(('127.0.0.1',0),Site) as server:
+    if '--test' not in sys.argv:
+        from urllib.request import urlopen
+        try:
+            with urlopen('http://127.0.0.1:8765/health',timeout=1) as check:
+                if check.read(64)==b'AdaptiveLearn-Classroom-1':
+                    if '--quiet' not in sys.argv:
+                        webbrowser.open('http://127.0.0.1:8765/'+('#classroom' if '--classroom' in sys.argv else ''))
+                    sys.exit(0)
+        except OSError:
+            pass
+    with ThreadingHTTPServer(('127.0.0.1',0 if '--test' in sys.argv else 8765),Site) as server:
         address='127.0.0.1:'+str(server.server_port)
         print('http://'+address,flush=True)
-        if '--test' not in sys.argv:
-            webbrowser.open('http://'+address)
-        try: server.serve_forever()
+        if '--test' not in sys.argv and '--quiet' not in sys.argv:
+            webbrowser.open('http://'+address+('/#classroom' if '--classroom' in sys.argv else ''))
+        try:
+            if '--quiet' in sys.argv:
+                import time
+                server.timeout=3600
+                while True:
+                    before=time.monotonic()
+                    server.handle_request()
+                    if time.monotonic()-before>=3600: break
+            else:
+                server.serve_forever()
         except KeyboardInterrupt: pass
 

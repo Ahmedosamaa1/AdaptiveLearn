@@ -81,7 +81,7 @@ function tryRun(id){
 function reportRun(id,message){
  const r=trials[id]; r.message=message;
  r.log.unshift('<div><time>+'+duration(r).toFixed(2)+' s</time>'+message+'</div>');
- if(page!==2||exp!==id||!$('runLive'))return;
+ if((page!==2&&page!==11)||exp!==id||!$('runLive'))return;
  const next=document.createElement('div');
  next.innerHTML=progressView(id);
  const shown=$('runLive');
@@ -132,7 +132,7 @@ async function trainNow(){
  const r=trials[id]={start:Date.now(),step:0,log:[],jobs:[],evaluated:0,previous:methods.map(m=>phases[id].summary.summary.find(x=>x.method===m).success)};
  render();
  reportRun(id,'Sending a training request to the local Python server…');
- const tick=setInterval(()=>{if(page===2&&exp===id&&$('runClock'))$('runClock').textContent=duration(r).toFixed(1)+' s'},100);
+ const tick=setInterval(()=>{if((page===2||page===11)&&exp===id&&$('runClock'))$('runClock').textContent=duration(r).toFixed(1)+' s'},100);
  try{
  const response=await fetch('/run/'+id,{method:'POST',headers:{'X-Session':localToken}});
  if(!response.ok){
@@ -162,7 +162,8 @@ async function trainNow(){
  reportRun(id,r.error);
  }finally{
  r.end??=Date.now();clearInterval(tick);training=null;
- if(page===2)render();else toast(r.error||'Phase '+id+' training finished');
+ if((page===2||page===11))render();else toast(r.error||'Phase '+id+' training finished');
  }
 }
+
 

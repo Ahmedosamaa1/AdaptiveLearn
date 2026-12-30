@@ -5,13 +5,16 @@ let paused = reduced.matches,
   terrain,
   lastPage = -1,
   oldLevel = 0;
-function alpine() {
+function alpine(edition = 0) {
+  const dusk = edition === 14,
+    gold = edition === 6,
+    autumn = edition === 10;
   const art = document.createElement("canvas");
   art.width = 2400;
   art.height = 720;
   const c = art.getContext("2d");
   c.scale(2, 2);
-  let seed = 27;
+  let seed = 27 + edition * 37;
   const random = () =>
     (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
   function polygon(points, color) {
@@ -159,12 +162,21 @@ function alpine() {
   }
   // sky and sun
   const sky = c.createLinearGradient(0, 0, 0, 290);
-  sky.addColorStop(0, "#72bfce");
-  sky.addColorStop(1, "#f6e9ba");
+  sky.addColorStop(
+    0,
+    dusk ? "#142447" : gold ? "#f39a69" : autumn ? "#84a7bd" : "#72bfce",
+  );
+  sky.addColorStop(1, dusk ? "#ee9586" : gold ? "#fff0b3" : "#f6e9ba");
   fill(0, 0, 1200, 360, sky);
-  c.fillStyle = "#ffba53";
+  c.fillStyle = dusk ? "#fff1b2" : gold ? "#fff2b7" : "#ffba53";
   c.beginPath();
-  c.arc(780, 108, 67, 0, 7);
+  c.arc(
+    edition ? { 4: 1030, 6: 740, 10: 855, 13: 768, 14: 733 }[edition] : 780,
+    dusk ? 69 : 108,
+    dusk ? 25 : 67,
+    0,
+    7,
+  );
   c.fill();
   for (let i = 0; i < 16; i++) {
     let x = 370 + random() * 860,
@@ -195,10 +207,34 @@ function alpine() {
     "#8cbbbc",
     20,
   );
-  peak(553, 113, 173, 167, "#82b1b4", "#4b8c9e", "#699eac");
-  peak(898, 123, 186, 156, "#8ab8b8", "#4f8c9a", "#659ea6");
-  peak(681, 59, 220, 224, "#518fa3", "#225b76", "#37758c");
-  peak(1097, 97, 195, 171, "#4d8999", "#235974", "#427d91");
+  peak(edition ? 609 : 553, 113, 173, 167, "#82b1b4", "#4b8c9e", "#699eac");
+  peak(
+    edition === 13 ? 994 : 898,
+    123,
+    186,
+    156,
+    "#8ab8b8",
+    "#4f8c9a",
+    "#659ea6",
+  );
+  peak(
+    edition ? { 4: 735, 6: 638, 10: 725, 13: 657, 14: 605 }[edition] : 681,
+    edition ? 84 : 59,
+    220,
+    224,
+    "#518fa3",
+    "#225b76",
+    "#37758c",
+  );
+  peak(
+    edition === 4 ? 960 : 1097,
+    edition === 10 ? 57 : 97,
+    195,
+    171,
+    "#4d8999",
+    "#235974",
+    "#427d91",
+  );
   hills(
     [
       [265, 198],
@@ -307,13 +343,291 @@ function alpine() {
     pine(x, 330, 80 + (x - 1080) * 0.48 + random() * 119, "#092d38");
   for (let x = 380; x < 539; x += 10)
     pine(x, 368, 60 + random() * 107, "#123640");
+  if (edition) {
+    // Grade the print before the foreground illustration, keeping its paper texture.
+    if (dusk) {
+      const wash = c.createLinearGradient(0, 65, 0, 330);
+      wash.addColorStop(0, "#10194222");
+      wash.addColorStop(0.35, "#29265188");
+      wash.addColorStop(1, "#0b1b3add");
+      fill(0, 0, 1200, 360, wash);
+    } else if (gold || autumn) {
+      c.globalCompositeOperation = "soft-light";
+      fill(0, 0, 1200, 360, gold ? "#ff9245" : "#f6b36d");
+      c.globalCompositeOperation = "source-over";
+    }
+  }
+  if (dusk) {
+    // Paint the school into the hillside before the paper grain.
+    const ink = "#101e32",
+      blue = "#52657e",
+      snow = "#f9dac0";
+    const poly = (points, col) => polygon(points, col);
+    function lamp(x, y, r, alpha) {
+      const halo = c.createRadialGradient(x, y, 0, x, y, r);
+      halo.addColorStop(0, "rgba(255,170,76," + alpha + ")");
+      halo.addColorStop(1, "rgba(255,139,35,0)");
+      fill(x - r, y - r, 2 * r, 2 * r, halo);
+    }
+    function windowPane(x, y, w, h, lit) {
+      fill(x - 1.5, y - 2, w + 3, h + 4, ink);
+      fill(x, y, w, h, lit ? "#ffbf62" : "#344563");
+      if (lit) {
+        fill(x, y, w, h * 0.4, "#ffdf94");
+        lamp(x + w / 2, y + h / 2, w * 1.8, 0.24);
+      }
+      fill(x + w / 2 - 0.5, y, 1, h, "#442e34");
+      fill(x, y + h * 0.4, w, 1, "#442e34");
+      fill(x - 2, y + h + 1, w + 4, 1.2, "#a27b6b");
+    }
+    function hall(x, y, k, front, side) {
+      c.save();
+      c.translate(x, y);
+      c.scale(k, k);
+      poly(
+        [
+          [0, 0],
+          [0, -46],
+          [31, -78],
+          [63, -45],
+          [63, 0],
+        ],
+        front,
+      );
+      poly(
+        [
+          [63, 0],
+          [63, -45],
+          [144, -53],
+          [144, -7],
+        ],
+        side,
+      );
+      for (let j = 0; j < 10; j++) {
+        fill(0, -43 + j * 4, 63, 0.7, "#301a2938");
+        poly(
+          [
+            [63, -44 + j * 4],
+            [144, -52 + j * 4],
+            [144, -51 + j * 4],
+            [63, -43 + j * 4],
+          ],
+          "#101a2826",
+        );
+      }
+      poly(
+        [
+          [31, -83],
+          [114, -89],
+          [151, -54],
+          [65, -43],
+        ],
+        ink,
+      );
+      poly(
+        [
+          [31, -83],
+          [114, -90],
+          [150, -58],
+          [65, -49],
+        ],
+        blue,
+      );
+      poly(
+        [
+          [31, -83],
+          [114, -90],
+          [118, -86],
+          [36, -78],
+        ],
+        snow,
+      );
+      for (let j = 0; j < 8; j++) {
+        const xx = 40 + j * 10;
+        poly(
+          [
+            [xx, -79 - j * 0.9],
+            [xx + 28, -51 - j],
+            [xx + 29, -51 - j],
+            [xx + 1, -79 - j * 0.9],
+          ],
+          "#263950",
+        );
+      }
+      poly(
+        [
+          [-8, -41],
+          [31, -83],
+          [69, -47],
+          [64, -43],
+          [31, -74],
+          [-4, -38],
+        ],
+        ink,
+      );
+      poly(
+        [
+          [-8, -42],
+          [31, -85],
+          [67, -50],
+          [31, -80],
+          [-6, -41],
+        ],
+        snow,
+      );
+      fill(0, -44, 63, 3, ink);
+      fill(0, -8, 63, 8, ink);
+      for (const a of [3, 20, 41, 58]) fill(a, -41, 2, 41, "#392432");
+      for (const a of [8, 46]) windowPane(a, -33, 9, 17, true);
+      fill(24, -35, 15, 35, ink);
+      fill(26, -32, 11, 29, "#664032");
+      windowPane(27, -31, 9, 11, true);
+      for (let i = 0; i < 5; i++)
+        windowPane(70 + i * 15, -36 - i * 1.45, 8, 17, i !== 3);
+      fill(16, -4, 31, 4, ink);
+      fill(13, 0, 37, 3, "#7b7481");
+      fill(9, 3, 45, 3, "#313b51");
+      c.restore();
+    }
+    for (let i = 0; i < 40; i++) {
+      const x = 700 + random() * 160,
+        y = 261 + random() * 9;
+      fill(x, y, random() * 2 + 0.7, 1.2, "#ffc178");
+      lamp(x, y, 4, 0.35);
+    }
+    for (let i = 0; i < 63; i++)
+      fill(
+        691 + random() * 94,
+        272 + random() * 60,
+        random() * 11,
+        0.7,
+        "#f7cb872f",
+      );
+    hills(
+      [
+        [705, 363],
+        [828, 311],
+        [894, 285],
+        [984, 275],
+        [1090, 260],
+        [1200, 245],
+      ],
+      "#131f33",
+      9,
+    );
+    poly(
+      [
+        [763, 352],
+        [870, 300],
+        [923, 282],
+        [1045, 276],
+        [1005, 297],
+        [932, 301],
+        [882, 316],
+      ],
+      "#465271",
+    );
+    for (let n = 0; n < 27; n++)
+      pine(
+        1061 + random() * 136,
+        282 + random() * 15,
+        36 + random() * 108,
+        "#0d2033",
+      );
+    hall(1015, 278, 0.69, "#845545", "#503c46");
+    fill(988, 171, 11, 42, ink);
+    fill(988, 171, 4, 42, "#9d6960");
+    fill(986, 169, 15, 4, "#16233a");
+    hall(879, 291, 1.18, "#ae6950", "#654451");
+    // Bell loft with a suspended brass bell.
+    fill(909, 168, 25, 32, "#773e37");
+    fill(912, 170, 15, 22, ink);
+    poly(
+      [
+        [915, 186],
+        [918, 176],
+        [922, 176],
+        [925, 186],
+      ],
+      "#fcac49",
+    );
+    fill(914, 185, 12, 2, "#ffdb82");
+    poly(
+      [
+        [901, 169],
+        [918, 138],
+        [943, 167],
+      ],
+      ink,
+    );
+    poly(
+      [
+        [902, 168],
+        [918, 138],
+        [917, 166],
+      ],
+      "#98a4ac",
+    );
+    fill(917, 126, 1.7, 14, ink);
+    c.beginPath();
+    c.arc(915.5, 222, 9, 0, Math.PI * 2);
+    c.fillStyle = ink;
+    c.fill();
+    c.beginPath();
+    c.arc(915.5, 222, 7, 0, Math.PI * 2);
+    c.fillStyle = "#ffe2a4";
+    c.fill();
+    fill(915, 217, 1.4, 6, ink);
+    fill(911, 222, 5, 1.4, ink);
+    poly(
+      [
+        [908, 297],
+        [930, 297],
+        [873, 317],
+        [966, 342],
+        [946, 360],
+        [898, 360],
+        [941, 343],
+        [852, 317],
+      ],
+      "#928991",
+    );
+    for (const [x, y] of [
+      [898, 297],
+      [866, 310],
+      [894, 327],
+      [947, 349],
+    ]) {
+      fill(x, y - 14, 2, 17, ink);
+      fill(x - 1, y - 17, 4, 5, "#ffcd71");
+      lamp(x, y - 15, 16, 0.64);
+    }
+    for (let i = 0; i < 33; i++)
+      pine(1024 + random() * 192, 365, 40 + random() * 84, "#091928");
+    for (let i = 0; i < 30; i++)
+      pine(650 + random() * 199, 374, 18 + random() * 62, "#0c2032");
+    pine(851, 321, 109, ink);
+    pine(868, 324, 72, ink);
+    pine(1097, 323, 151, "#0d1c2d");
+  }
+
   // Warm paper on the type side of the poster.
-  let fog = c.createLinearGradient(225, 0, 585, 0);
+  let fog = c.createLinearGradient(
+    edition ? 380 : 225,
+    0,
+    edition ? 715 : 585,
+    0,
+  );
   fog.addColorStop(0, "#fff2d3");
   fog.addColorStop(0.29, "#fff2d3ea");
   fog.addColorStop(0.67, "#fff2d363");
   fog.addColorStop(1, "#fff2d300");
-  fill(0, 0, 595, 360, fog);
+  if (dusk) {
+    fog = c.createLinearGradient(370, 0, 730, 0);
+    fog.addColorStop(0, "#11243a");
+    fog.addColorStop(1, "#11243a00");
+  }
+  fill(0, 0, edition ? 715 : 595, 360, fog);
   let pixels = c.getImageData(0, 0, 2400, 720),
     arr = pixels.data;
   for (let i = 0; i < arr.length; i += 4) {
@@ -348,6 +662,9 @@ function scenery() {
 }
 function motion() {
   paused = !paused;
+  try {
+    localStorage.setItem("al.motion", paused ? "off" : "on");
+  } catch {}
   document.body.classList.toggle("paused", paused);
   let b = $("motion");
   if (b) {
@@ -457,6 +774,7 @@ function flow() {
 }
 function previewTrial() {
   $("pipeline").innerHTML = flow();
+  if ($("scores")) $("scores").innerHTML = policyGrid();
 }
 function resetTrial() {
   trial = [...s.m];
@@ -465,4 +783,3 @@ function resetTrial() {
     .forEach((x, i) => (x.selectedIndex = trial[i]));
   previewTrial();
 }
-

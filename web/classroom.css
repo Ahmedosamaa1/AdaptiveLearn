@@ -1,0 +1,449 @@
+.roomTop h1 {
+  font: 700 48px/0.97 Barlow;
+  text-transform: uppercase;
+}
+.roomTop {
+  margin: 24px 0 14px;
+}
+.roomTop .row,
+.roomTop .between,
+.roomBar,
+.roomBar .row,
+.roomTabs,
+.taskRow,
+.featureGrid {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.roomBar,
+.roomTabs,
+.taskRow,
+.roomLink,
+.featureGrid {
+  display: flex;
+  align-items: center;
+}
+.roomBar,
+.roomLink {
+  justify-content: space-between;
+}
+.roomBar select {
+  max-width: min(300px, 78vw);
+}
+.roomBar small {
+  font-size: 14px;
+}
+.roomBar {
+  border-bottom: 1px solid #c3cdc0;
+  padding-bottom: 12px;
+}
+.roomBar .flat {
+  color: #156857;
+}
+.roomBar + .ridge {
+  margin-top: 18px;
+  min-height: 260px;
+}
+.roomBar + .ridge h1 {
+  font-size: clamp(32px, 4vw, 52px);
+  overflow-wrap: anywhere;
+  text-transform: none;
+}
+.roomBar + .ridge p {
+  overflow-wrap: anywhere;
+}
+.roomTabs {
+  gap: 5px;
+  padding: 5px;
+  background: #143738;
+  border-radius: 16px;
+  width: max-content;
+  max-width: 100%;
+  margin-bottom: 22px;
+}
+.roomTabs button {
+  background: none;
+  color: #d2e6df;
+  box-shadow: none;
+  border: 0;
+  min-height: 40px;
+}
+.roomTabs button:hover {
+  background: #295455;
+  transform: none;
+}
+.roomTabs button.current {
+  color: var(--ink);
+  background: #ffe5b3;
+}
+.roomLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(280px, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.roomLayout > * {
+  min-width: 0;
+}
+.roomAside {
+  display: grid;
+  gap: 18px;
+}
+.roomLayout :is(h3, p, b, summary),
+.roomLink,
+.roomBar,
+.roomForm,
+.gradeRow,
+.roomForm .pick,
+dialog :is(h2, p, summary, span) {
+  overflow-wrap: anywhere;
+}
+.roomLayout .card > .between {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.taskRow,
+.gradeRow,
+.post {
+  border-top: 1px solid #dde2d9;
+  padding: 17px 0 2px;
+}
+.taskRow > div {
+  flex: 1;
+  min-width: 145px;
+}
+.taskRow h3,
+.gradeRow h3,
+.featureGrid h2 {
+  margin: 6px 0;
+}
+.taskRow p {
+  font-size: 13px;
+}
+.roomLayout .choice,
+.gradeRow button {
+  margin: 7px 0;
+  width: 100%;
+  justify-content: start;
+  height: auto;
+  padding: 11px;
+}
+.roomLink {
+  text-align: left;
+  min-height: 55px;
+  padding: 10px 16px;
+}
+.roomLink small {
+  display: block;
+  margin-top: 4px;
+}
+.roomForm,
+.roomForm label,
+.roomForm fieldset {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.roomForm {
+  gap: 15px;
+}
+.roomForm :is(input:not([type="radio"]), textarea, select) {
+  font:
+    15px DM,
+    Arial,
+    sans-serif;
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #a9bbb4;
+  border-radius: 10px;
+  background: #faf9f3;
+  color: #143738;
+  box-shadow: none;
+}
+.roomForm textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+.roomForm fieldset {
+  border: 1px solid #c3cdc0;
+  border-radius: 14px;
+  margin: 0 0 12px;
+  padding: 14px;
+  background: #eff2e9;
+}
+.roomForm .pick {
+  display: flex;
+  align-items: center;
+  border: 1px solid #c1caba;
+  border-radius: 12px;
+  padding: 14px;
+  cursor: pointer;
+}
+.pick input {
+  accent-color: #176956;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.pick:has(input:checked) {
+  background: #e5f3e7;
+  outline: 2px solid #186a57;
+}
+.roomError {
+  color: #942e18;
+}
+.roomError:empty {
+  display: none;
+}
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+.featureGrid article {
+  padding: 24px;
+  border: 1px solid #becbbe;
+  border-radius: 17px;
+  background: var(--paper);
+  box-shadow: 0 2px #ccd6cb;
+}
+.featureGrid h2 {
+  margin: 15px 0 7px;
+}
+.featureGrid p {
+  line-height: 1.6;
+}
+.message {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 10px 0;
+}
+#signArea {
+  scroll-margin: 20px;
+}
+#signArea form button {
+  margin-top: 4px;
+}
+#signArea .card {
+  align-self: stretch;
+}
+#signArea label {
+  font-weight: bold;
+}
+[data-view="classroom"] .roomLayout .card,
+.featureGrid article {
+  animation: stamp 0.35s ease-out;
+}
+.paused .roomLayout .card,
+.paused .featureGrid article {
+  animation: none !important;
+}
+[data-view="classroom"] .ridge .row {
+  flex-wrap: wrap;
+}
+@media (max-width: 1050px) {
+  .roomLayout {
+    grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr);
+  }
+  .roomLayout .card {
+    padding: 18px;
+  }
+}
+@media (max-width: 940px) {
+  .roomLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .roomAside {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .featureGrid,
+  .roomAside {
+    grid-template-columns: 1fr;
+  }
+  .roomTabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px;
+  }
+  .roomTabs button {
+    display: grid;
+    padding: 5px 0;
+    font-size: 11px;
+    place-items: center;
+    gap: 4px;
+  }
+  .roomTop .row {
+    gap: 8px;
+  }
+  .roomTop button,
+  .roomBar button {
+    padding: 0 9px;
+    font-size: 13px;
+  }
+  .roomTop h1 {
+    font-size: 36px;
+  }
+  .taskRow button {
+    margin-left: auto;
+  }
+  .roomLayout .card {
+    padding: 15px;
+  }
+  .roomLayout .tile {
+    display: none;
+  }
+  nav[data-area="Student"] button,
+  nav[data-area="Student"] button:hover {
+    font-size: clamp(9px, 2.65vw, 11px);
+    padding: 4px 0;
+  }
+  .roomLayout .between {
+    flex-wrap: wrap;
+  }
+  .roomForm fieldset {
+    padding: 8px;
+  }
+}
+@media (max-width: 390px) {
+  .roomTabs button {
+    font-size: 10px;
+  }
+  .roomTop .row {
+    gap: 6px;
+  }
+  .roomTop button {
+    font-size: 12px;
+  }
+  .roomForm label {
+    font-size: 13px;
+  }
+}
+.weekView {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  background: #14393a;
+  color: #fff3d6;
+  border-radius: 20px;
+  padding: 26px;
+  margin-top: 20px;
+}
+.weekView h2 {
+  font-size: 32px;
+  margin-top: 7px;
+}
+.weekView p,
+.weekView small {
+  color: #cae1d9;
+  line-height: 1.55;
+}
+.weekView p:last-child {
+  font-size: 13px;
+  max-width: 400px;
+}
+.weekView label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+}
+.weekView select {
+  color: #123739;
+  min-height: 34px;
+}
+.weekBars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: end;
+  gap: 8px;
+}
+.weekBars > div {
+  text-align: center;
+  min-width: 0;
+}
+.weekBars span {
+  display: flex;
+  align-items: end;
+  background: #265153;
+  height: 130px;
+  border-radius: 5px;
+  max-width: 35px;
+  margin: 6px auto;
+}
+.weekBars i {
+  width: 100%;
+  border-radius: 5px;
+  animation: weekRise 0.6s;
+  transform-origin: bottom;
+}
+@keyframes weekRise {
+  from {
+    transform: scaleY(0);
+  }
+}
+.paused .weekBars i {
+  animation: none;
+}
+@media (max-width: 760px) {
+  .weekView {
+    grid-template-columns: 1fr;
+    padding: 18px;
+    gap: 15px;
+  }
+  .weekBars span {
+    height: 86px;
+  }
+  .weekBars small {
+    font-size: 11px;
+  }
+  .weekBars {
+    gap: 4px;
+  }
+}
+.guided {
+  border: 1px solid #b9c9b7;
+  background: #e4eee0;
+  color: #164945;
+  min-height: 31px;
+  font-size: 13px;
+  padding: 0 10px;
+  box-shadow: none;
+  gap: 3px;
+  white-space: nowrap;
+}
+.tourRow {
+  padding: 12px 16px;
+  justify-content: start;
+  text-align: left;
+  gap: 12px;
+  line-height: 1.35;
+}
+.tourRow small {
+  display: block;
+  margin-top: 4px;
+  font-weight: 400;
+}
+@media (max-width: 1160px) {
+  .toolbar .trail {
+    display: none;
+  }
+}
+@media (max-width: 740px) {
+  .toolbar > .row:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .toolbar > .row:first-child h2 {
+    font-size: 18px;
+  }
+  .toolbar button.guided {
+    font-size: 12px;
+    padding: 0 7px;
+  }
+}

@@ -328,13 +328,13 @@ function render() {
     '<button class="square" aria-label="Toggle fullscreen" onclick="toggleScreen()">' +
     icon(document.fullscreenElement ? "Minimize" : "Maximize", 19) +
     '</button><button class="avatar" aria-label="Learner profile" onclick="profileInfo()">' +
-    icon("GraduationCap", 21) +
+    printArt(0) +
     "</button>";
   const previous = document.querySelector(".scenery");
   const times = previous
     ?.getAnimations({ subtree: true })
     .map((a) => a.currentTime);
-  $("main").innerHTML = [workspace, decisions, experiments, project][page]();
+  $("main").innerHTML = screens[page]();
   if (previous && page === 0) {
     const replacement = document.querySelector(".scenery");
     previous
@@ -349,7 +349,9 @@ function render() {
       .getAnimations({ subtree: true })
       .forEach((a, i) => (a.currentTime = times[i] ?? 0));
   }
+  installScenes();
   landscape();
+  courseNav();
 }
 function profileInfo() {
   popup(
@@ -358,7 +360,7 @@ function profileInfo() {
       TOP.map((t, i) => row(t, LEV[initial[i]] + " → " + LEV[s.m[i]])).join(
         "",
       ) +
-      btn("New session", "setup()", "Plus", "primary"),
+      btn("New session", "setup()", "Plus", "primary")+btn("Classroom & account","closeBox();go(12)","GraduationCap"),
   );
 }
 async function toggleScreen() {
@@ -370,5 +372,4 @@ async function toggleScreen() {
   }
 }
 document.onfullscreenchange = render;
-start();
-if (location.hash === "#experiments") go(2);
+
