@@ -124,6 +124,14 @@ function courseNav() {
     toggleScreen();
   };
   foot.append(full);
+  $("tools").insertAdjacentHTML("afterbegin", `
+    <a class="repoLink" href="https://github.com/Ahmedosamaa1/AdaptiveLearn"
+       target="_blank" rel="noopener noreferrer" aria-label="GitHub source code (opens in a new tab)" title="View source on GitHub">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="currentColor">
+        <path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-.95-2.7-.95-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.55.74.55 1.5v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/>
+      </svg>
+      <span>GitHub</span>
+    </a>`);
   if (!account.name)
     avatar.innerHTML = printArt(
       active === "Teacher" ? 3 : active === "Student" ? 1 : 0,

@@ -221,3 +221,27 @@
     min-width: 30px;
   }
 }
+
+.repoLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #fff8df;
+  font: 700 14px DM, sans-serif;
+  text-decoration: none;
+  border: 1px solid #ffffff45;
+  border-radius: 12px;
+  padding: 0 12px;
+  height: 40px;
+}
+.repoLink:hover { background: #ffffff18; }
+.repoLink:focus-visible { outline: 3px solid #ff9055; outline-offset: 2px; }
+@media (max-width: 1160px) {
+  .repoLink span { display: none; }
+  .repoLink { width: 36px; height: 36px; padding: 0; }
+}
+@media (max-width: 420px) {
+  .brand svg { display: none; }
+  #tools { gap: 4px; }
+}
