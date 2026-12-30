@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AdaptiveLearn</title>
+<body style="background:#102f32;color:ivory;font:18px system-ui;padding:6vw">
+<h1>AdaptiveLearn</h1>
+<p id="statusText">Opening the Python workspace…</p>
+<a style="color:#ffae79" href="https://github.com/Ahmedosamaa1/AdaptiveLearn/raw/refs/heads/main/AdaptiveLearn.html">Download the offline version</a>
+<script>
+(async () => {
+  try {
+    const response = await fetch("https://raw.githubusercontent.com/Ahmedosamaa1/AdaptiveLearn/main/AdaptiveLearn.html");
+    if (!response.ok) throw new Error("Download failed");
+    const page = await response.text();
+    if (!page.includes("AdaptiveLearn · Adaptive Python tutor")) throw new Error("Invalid document");
+    document.open();
+    document.write(page);
+    document.close();
+  } catch (error) {
+    document.getElementById("statusText").textContent = "Could not load the workspace. Refresh or use the offline version.";
+  }
+})();
+</script>
+</body>
+</html>
