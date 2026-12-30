@@ -2,7 +2,9 @@
 
 AdaptiveLearn is a Python tutor that picks the next exercise after each answer. You can see why it chose a topic and difficulty, then change one part of the learner’s profile to see what it would suggest instead.
 
-[**Try AdaptiveLearn online**](https://adaptivelearn-python.thanwyaa-aam-1207.chatgpt.site) | [Download the offline demo](https://github.com/Ahmedosamaa1/AdaptiveLearn/raw/refs/heads/main/AdaptiveLearn.html) · [Download the project](https://github.com/Ahmedosamaa1/AdaptiveLearn/archive/refs/heads/main.zip) · [Watch the 21-second preview](docs/AdaptiveLearn-preview.mp4)
+[**Try AdaptiveLearn online**](https://rawcdn.githack.com/Ahmedosamaa1/AdaptiveLearn/1055243ee1bc266ad067ba31456d0e0964f751dc/AdaptiveLearn.html) | [Download the offline demo](https://github.com/Ahmedosamaa1/AdaptiveLearn/raw/refs/heads/main/AdaptiveLearn.html) · [Download the project](https://github.com/Ahmedosamaa1/AdaptiveLearn/archive/refs/heads/main.zip) · [Watch the 21-second preview](docs/AdaptiveLearn-preview.mp4)
+
+On the preview screen, select **Open the page** to start.
 
 ![The first exercise in a Mixed session, with topic mastery and the remaining study budget](docs/images/workspace.jpg)
 
